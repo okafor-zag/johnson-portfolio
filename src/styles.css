@@ -101,6 +101,26 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   font-weight:500;white-space:nowrap;transition:background .2s}
 .nav-cta:hover{background:var(--accent2)}
 
+/* Mobile menu. The hamburger and the panel are hidden on desktop and
+   switched on in the 860px block, where .nav-links goes away. */
+.nav-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;
+  width:42px;height:42px;padding:0 9px;background:none;border:1px solid var(--border);
+  border-radius:10px;cursor:pointer;flex:none}
+.nav-toggle span{display:block;height:2px;width:100%;background:var(--text);border-radius:2px;
+  transition:transform .22s ease,opacity .18s ease}
+.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-toggle:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+
+.nav-menu{display:none}
+.nav-menu a{display:block;padding:.85rem .2rem;font-size:1.02rem;color:var(--text-2);
+  border-bottom:1px solid var(--border)}
+.nav-menu a.on{color:var(--accent2)}
+.nav-menu a:last-of-type{border-bottom:none}
+.nav-menu-cta{margin-top:.9rem;background:var(--accent);color:#fff !important;
+  text-align:center;border-radius:999px;padding:.8rem 1.4rem !important;border-bottom:none !important}
+
 /* ── hero ── */
 .hero{padding-block:5.5rem 4rem;position:relative;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:4rem;align-items:center;position:relative;z-index:1}
@@ -377,10 +397,23 @@ footer{border-top:1px solid var(--border);padding-block:2rem;
   .shots.split,.shots.two,.shots.three,.gal,.cols2,.pwr{grid-template-columns:1fr}
   .site{grid-template-columns:1fr;gap:.6rem;align-items:start}
   .nav-links{display:none}
+  .nav-cta{margin-left:auto}
+  .nav-toggle{display:flex}
+  .nav-in{gap:.8rem}
+  /* The panel sits under the bar and spans the full width, so it is not
+     boxed in by the container's padding. */
+  .nav-menu.open{display:block;position:absolute;left:0;right:0;top:100%;
+    background:#07080f;border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);padding:.6rem 1.25rem 1.1rem;
+    max-height:calc(100vh - 100%);overflow-y:auto}
+  .nav-in{position:relative}
   .sec{padding-block:3.6rem}
 }
 @media(max-width:520px){
   body{font-size:15.5px}
+  .nav-cta{display:none}
+  .nav-toggle{margin-left:auto}
+  .brand{font-size:1.25rem}
   .stats{grid-template-columns:1fr}
   .st{border-right:none;border-bottom:1px solid var(--border)}
   .mcard{width:230px}
