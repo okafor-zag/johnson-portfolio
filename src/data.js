@@ -1,3 +1,5 @@
+import postsData from './posts.json';
+
 // Single source of truth for everything on the site.
 
 export const personal = {
@@ -130,15 +132,13 @@ export const skills = {
   Also: ['Technical writing', 'Developer handoff', 'Mentoring', 'Teaching'],
 };
 
-export const posts = [
-  { title: 'React Rendering Explained: How React Decides What to Re-render', meta: 'React · Rendering', url: 'https://medium.com/@johnsonzagazor06/react-rendering-explained-how-react-decides-what-to-re-render-4792ad993ffb', series: true },
-  { title: 'Optimising React Performance: Practical Techniques for Faster, Smoother Apps', meta: 'React · Performance', url: 'https://medium.com/@johnsonzagazor06/optimising-react-performance-practical-techniques-for-faster-smoother-apps-fd575c782a70', series: true },
-  { title: 'Mastering API Integrations in React: A Step-by-Step Tutorial', meta: 'React · APIs', url: 'https://medium.com/@johnsonzagazor06/mastering-api-integrations-in-react-a-step-by-step-tutorial-0f0db72e8ee2', series: true },
-  { title: 'Integrating the Context API in React', meta: 'React · State', url: 'https://medium.com/@johnsonzagazor06/integrating-the-context-api-in-react-b880d558712d', series: true },
-  { title: 'Understanding the Basics of Map and Arrays in React', meta: 'React · Fundamentals', url: 'https://medium.com/@johnsonzagazor06/understanding-the-basics-of-map-and-arrays-in-react-d380f37764bc', series: true },
-  { title: 'How I Designed 100+ Website Templates at SmartbloksAI', meta: 'Design systems', url: 'https://medium.com/@johnsonzagazor06/how-i-designed-100-website-templates-at-smartbloksai-89fb01eef084', series: false },
-  { title: 'From Student to Head of Design: My AltSchool Africa Journey', meta: 'Career', url: 'https://medium.com/@johnsonzagazor06/from-student-to-head-of-design-my-altschool-africa-journey-471227ff26a3', series: false },
-];
+// Every article, newest first. src/posts.json is kept up to date from Medium
+// by .github/workflows/medium.yml, so new posts appear without editing code.
+export const posts = postsData;
+
+// Hand-picked React tutorials stay grouped as a series; everything else is "latest".
+export const series = posts.filter((p) => p.series);
+export const latest = posts.filter((p) => !p.series);
 
 export const sites = [
   { name: 'Benoit London', kind: 'E-commerce · Fashion', url: 'https://benoitlondon.com/', desc: 'A WooCommerce store for a London luxury handbag label. Product catalogue, cart, wishlist, customer accounts, plus separate routes for the affiliate programme and wholesale partners.' },

@@ -19,7 +19,8 @@ const DownloadIcon = () => (
 
 export default function Home() {
   const zoom = useZoom();
-  const teaser = [posts[0], posts[1], posts[5]];
+  // newest three, whatever they are; the list updates itself from Medium
+  const teaser = posts.slice(0, 3);
 
   return (
     <main>
@@ -171,10 +172,10 @@ export default function Home() {
       <section className="sec">
         <div className="container">
           <p className="eyebrow">Writing</p>
-          <h2 className="title">Seven articles, <em>mostly React</em></h2>
+          <h2 className="title">{posts.length} articles, <em>design and code</em></h2>
           <p className="sub" style={{ marginBottom: '2.4rem' }}>
-            I won first place at the Zaycodes WriteTech Bootcamp and kept writing. Rendering behaviour, performance,
-            API integration — the things that trip people up are worth writing down.
+            I won first place at the Zaycodes WriteTech Bootcamp and kept writing. Design, React, and the
+            things that trip people up — they&apos;re worth writing down.
           </p>
           <div className="wlist">
             {teaser.map((p) => (
@@ -184,7 +185,7 @@ export default function Home() {
               </a>
             ))}
           </div>
-          <Link className="go" to="/writing">All seven articles →</Link>
+          <Link className="go" to="/writing">All {posts.length} articles →</Link>
         </div>
       </section>
 
