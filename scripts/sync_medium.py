@@ -14,8 +14,11 @@ Medium can't be reached, the file is left exactly as it was.
 """
 from __future__ import annotations
 
+import html
 import json
+import math
 import pathlib
+import re
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -24,7 +27,39 @@ from email.utils import parsedate_to_datetime
 HANDLE = "johnsonzagazor06"
 FEED = f"https://medium.com/feed/@{HANDLE}"
 POSTS = pathlib.Path(__file__).resolve().parent.parent / "src" / "posts.json"
-DC = "{http://purl.org/dc/elements/1.1/}"
+CONTENT = "{http://purl.org/rss/1.0/modules/content/}encoded"
+WORDS_PER_MINUTE = 238
+EXCERPT_CHARS = 180
+
+
+def clean_title(title: str) -> str:
+    """Drop markdown that leaked into a Medium title, e.g. '# Beyond 12 Columns'."""
+    return re.sub(r"^\s*#+\s*", "", title).strip()
+
+
+def _text(fragment: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
+
+
+def details(body: str) -> dict:
+    """Cover image, a short excerpt and reading time from the post's HTML."""
+    out = {"image": "", "excerpt": "", "minutes": 0}
+    if not body:
+        return out
+    for src in re.findall(r'<img[^>]+src="([^"]+)"', body):
+        if "/_/stat" not in src:              # Medium's tracking pixel
+            out["image"] = src
+            break
+    for para in re.findall(r"<p[^>]*>(.*?)</p>", body, re.S):
+        words = _text(para)
+        if len(words) >= 60:
+            if len(words) > EXCERPT_CHARS:
+                words = words[:EXCERPT_CHARS].rsplit(" ", 1)[0].rstrip(",;:—-") + "…"
+            out["excerpt"] = words
+            break
+    count = len(_text(body).split())
+    out["minutes"] = max(1, math.ceil(count / WORDS_PER_MINUTE)) if count else 0
+    return out
 
 
 def post_id(url: str) -> str:
@@ -34,7 +69,11 @@ def post_id(url: str) -> str:
 
 
 CAPS = {"ui", "ux", "ai", "api", "apis", "css", "html", "js", "seo", "saas", "llm"}
-SPELLED = {"javascript": "JavaScript", "typescript": "TypeScript", "nextjs": "Next.js",
+# Medium truncates tags at 25 characters, leaving stubs like "optimizati".
+STUBS = {"optimizati": "Optimization", "optimizatio": "Optimization",
+         "developmen": "Development", "developme": "Development",
+         "accessibili": "Accessibility", "accessibilit": "Accessibility"}
+SPELLED = {**STUBS, "javascript": "JavaScript", "typescript": "TypeScript", "nextjs": "Next.js",
            "reactjs": "React", "vuejs": "Vue", "github": "GitHub", "wordpress": "WordPress"}
 
 
@@ -78,8 +117,9 @@ def parse(raw: bytes) -> list[dict]:
             except (TypeError, ValueError):
                 pass
         cats = [c.text or "" for c in item.findall("category")]
-        out.append({"title": title, "url": link, "meta": label(cats),
-                    "series": False, "date": date})
+        out.append({"title": clean_title(title), "url": link, "meta": label(cats),
+                    "series": False, "date": date,
+                    **details(item.findtext(CONTENT) or "")})
     return out
 
 
@@ -90,8 +130,9 @@ def merge(existing: list[dict], fresh: list[dict]) -> tuple[list[dict], int]:
         key = post_id(p["url"])
         if key in by_id:
             old = by_id[key]
-            if not old.get("date") and p["date"]:
-                old["date"] = p["date"]          # fill in, never overwrite
+            for field in ("date", "image", "excerpt", "minutes"):
+                if not old.get(field) and p.get(field):
+                    old[field] = p[field]        # fill in, never overwrite
             continue
         by_id[key] = p
         added += 1
@@ -115,6 +156,10 @@ def main() -> int:
     if not fresh:
         print("! the feed came back empty; leaving posts.json alone")
         return 0
+    for post in existing:                        # tidy entries saved before these fixes
+        post["title"] = clean_title(post["title"])
+        # repair cut-off stubs only; every other word of a label stays as written
+        post["meta"] = " ".join(STUBS.get(w.lower(), w) for w in post.get("meta", "").split(" "))
     merged, added = merge(existing, fresh)
     text = json.dumps(merged, indent=2, ensure_ascii=False) + "\n"
     if text == (POSTS.read_text(encoding="utf-8") if POSTS.exists() else ""):
