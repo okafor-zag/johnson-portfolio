@@ -1,5 +1,15 @@
 [
   {
+    "title": "Can AI Generate Good Designs from Raw User Data? A Frontend Developer’s Take",
+    "url": "https://medium.com/@johnsonzagazor06/can-ai-generate-good-designs-from-raw-user-data-a-frontend-developers-take-ff480c2a96a5",
+    "meta": "Design · Generative AI Tools",
+    "series": false,
+    "date": "2026-12-22",
+    "image": "https://cdn-images-1.medium.com/max/1024/1*bRgJiqpM2kjZ3-oc7bryKw.png",
+    "excerpt": "Nielsen Norman Group asked whether AI can generate good designs from raw user data. The question matters because it cuts straight to what design work will look like in two years.…",
+    "minutes": 5
+  },
+  {
     "title": "Soft Navigations Explained: Why Your SPA’s Core Web Vitals Have Been Measuring Only the First Page",
     "url": "https://medium.com/@johnsonzagazor06/soft-navigations-explained-why-your-spas-core-web-vitals-have-been-measuring-only-the-first-page-e152568a31f9",
     "meta": "Web Development · Web",
