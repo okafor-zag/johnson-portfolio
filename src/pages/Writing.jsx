@@ -211,6 +211,7 @@ export default function Writing() {
 
         {hero.length >= 4 && (
           <section className="mhero" aria-label="Newest articles">
+            <h2 className="sr-only">Newest articles</h2>
             <Tile p={hero[0]} big />
             <Tile p={hero[1]} />
             <Tile p={hero[2]} />

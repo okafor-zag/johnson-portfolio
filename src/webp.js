@@ -1,0 +1,8 @@
+// Images in public/img that have a smaller .webp copy beside them.
+// Made by converting each one (quality 80); regenerate if you add images.
+const HAVE = new Set(["agent-today", "agent-role", "agent-phone", "benoit-devices", "benoit-screens", "benoit-shop", "benoit-tablet", "billr-expenses", "billr-invoice", "billr-quote", "billr-report", "blk-1", "blk-2", "blk-3", "blk-4", "blk-5", "blk-6", "blk-7", "blk-8", "brisk-colors", "brisk-guide", "brisk-logo", "brisk-mark-a", "brisk-mark-b", "brisk-mark-c", "builder-canvas", "builder-inline", "builder-settings", "car-1", "car-10", "car-11", "car-12", "car-13", "car-14", "car-15", "car-16", "car-17", "car-18", "car-19", "car-2", "car-20", "car-21", "car-22", "car-23", "car-24", "car-25", "car-26", "car-27", "car-28", "car-29", "car-3", "car-30", "car-31", "car-32", "car-33", "car-34", "car-35", "car-36", "car-37", "car-38", "car-39", "car-4", "car-40", "car-41", "car-42", "car-43", "car-44", "car-45", "car-46", "car-47", "car-48", "car-49", "car-5", "car-50", "car-51", "car-52", "car-53", "car-54", "car-55", "car-56", "car-57", "car-58", "car-6", "car-7", "car-8", "car-9", "iq-cert", "johnson", "mf-auth", "mf-brand", "mf-onboard", "mf-start", "og-cover", "tav-about", "tav-dashboard", "tav-signin", "tav-store", "tav-store2", "teck-blog", "teck-donate", "teck-events", "teck-eventspg", "teck-involved", "teck-technology", "teck-whatwedo", "tiaga-devices", "tiaga-screens", "tiaga-shop"]);
+
+export function webpOf(src) {
+  const m = /^\/img\/(.+)\.(jpe?g|png)$/i.exec(src || '');
+  return m && HAVE.has(m[1]) ? `/img/${m[1]}.webp` : null;
+}

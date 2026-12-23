@@ -1,10 +1,11 @@
 import { useState, useCallback } from 'react';
-import { HashRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Nav from './components/Nav';
 import Footer from './components/Footer';
 import Lightbox from './components/Lightbox';
 import { ZoomContext } from './ZoomContext';
 import ScrollToTop from './components/ScrollToTop';
+import PageMeta from './components/PageMeta';
 import Home from './pages/Home';
 import Work from './pages/Work';
 import Designs from './pages/Designs';
@@ -20,9 +21,10 @@ export default function App() {
   const close = useCallback(() => setZoomed(null), []);
 
   return (
-    <HashRouter>
+    <BrowserRouter>
       <ZoomContext.Provider value={zoom}>
         <ScrollToTop />
+        <PageMeta />
         <Nav />
         <Routes>
           <Route path="/" element={<Home />} />
@@ -37,6 +39,6 @@ export default function App() {
         <Footer />
         <Lightbox src={zoomed?.src} alt={zoomed?.alt} onClose={close} />
       </ZoomContext.Provider>
-    </HashRouter>
+    </BrowserRouter>
   );
 }

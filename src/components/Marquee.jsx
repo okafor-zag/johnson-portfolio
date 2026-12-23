@@ -1,5 +1,6 @@
 import { templates } from '../data';
 import { useZoom } from '../ZoomContext';
+import Pic from './Pic';
 
 /** Infinite template strip. The list is rendered twice so the -50% keyframe loops seamlessly. */
 export default function Marquee() {
@@ -10,7 +11,7 @@ export default function Marquee() {
       <div className="track">
         {run.map((t, i) => (
           <div className="mcard" key={`${t.img}-${i}`} onClick={() => zoom(`/img/${t.img}`, `${t.name} website template`)}>
-            <img src={`/img/${t.img}`} alt={`${t.name} website template`} loading="lazy" />
+            <Pic src={`/img/${t.img}`} alt={`${t.name} website template`} />
           </div>
         ))}
       </div>

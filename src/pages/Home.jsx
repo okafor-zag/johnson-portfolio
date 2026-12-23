@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { personal, availability, stats, achievements, certifications, testimonials, featured, posts, skillMarquee } from '../data';
 import Marquee from '../components/Marquee';
 import { useZoom } from '../ZoomContext';
+import Pic from '../components/Pic';
 
 const Cup = ({ className = 'cup' }) => (
   <svg className={className} viewBox="0 0 48 48" aria-hidden="true">
@@ -129,7 +130,7 @@ export default function Home() {
           <div className="feat">
             {featured.map((f) => (
               <Link className="fcard" to="/work" key={f.title}>
-                <img src={`/img/${f.img}`} alt={f.title} loading="lazy" />
+                <Pic src={`/img/${f.img}`} alt={f.title} />
                 <div className="b">
                   <div className="k">{f.kind}</div>
                   <h3>{f.title}</h3>
