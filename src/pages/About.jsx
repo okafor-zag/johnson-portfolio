@@ -5,7 +5,7 @@ export default function About() {
     <div className="orb" style={{width: '500px', height: '500px', background: 'var(--accent)', top: '-200px', right: '-180px'}}></div>
     <div className="container">
       <p className="eyebrow">About</p>
-      <h2 className="title">Lagos-based. <em>Global reach.</em></h2>
+      <h1 className="title">Lagos-based. <em>Global reach.</em></h1>
       <p className="sub">Five years across product design, UI/UX, brand and frontend. I design the thing and then build it, which removes a whole category of handoff loss — I know which interactions are cheap and which ones quietly cost a sprint.</p>
     </div>
   </section>
@@ -88,7 +88,7 @@ export default function About() {
       <h2 className="title" style={{fontSize: 'clamp(1.9rem,3.6vw,2.8rem)', marginBottom: '2.2rem'}}>What I work <em>in</em></h2>
       <div className="cols3">
         <div className="panel">
-          <h4>Design</h4>
+          <h3 className="panel-label">Design</h3>
           <div className="tags" style={{margin: 0}}>
             <span className="tag-g tag">Figma</span><span className="tag-g tag">Adobe XD</span><span className="tag-g tag">Design systems</span>
             <span className="tag-g tag">Wireframing</span><span className="tag-g tag">Prototyping</span><span className="tag-g tag">Usability testing</span>
@@ -97,7 +97,7 @@ export default function About() {
           </div>
         </div>
         <div className="panel">
-          <h4>Build</h4>
+          <h3 className="panel-label">Build</h3>
           <div className="tags" style={{margin: 0}}>
             <span className="tag-g tag">React.js</span><span className="tag-g tag">Vue.js</span><span className="tag-g tag">JavaScript ES6+</span>
             <span className="tag-g tag">HTML5</span><span className="tag-g tag">CSS3</span><span className="tag-g tag">WordPress</span>
@@ -106,12 +106,12 @@ export default function About() {
           </div>
         </div>
         <div className="panel">
-          <h4>Also</h4>
+          <h3 className="panel-label">Also</h3>
           <div className="tags" style={{margin: '0 0 1.6rem'}}>
             <span className="tag-g tag">Technical writing</span><span className="tag-g tag">Developer handoff</span>
             <span className="tag-g tag">Mentoring</span><span className="tag-g tag">Teaching</span>
           </div>
-          <h4>Recognition</h4>
+          <h3 className="panel-label">Recognition</h3>
           <div className="tags" style={{margin: 0}}>
             <span className="tag">1st place — Zaycodes WriteTech</span>
             <span className="tag-g tag">AltSchool Africa diploma, 2023</span>

@@ -4,7 +4,7 @@ export default function Sites() {
 <section className="sec tight">
     <div className="container">
       <p className="eyebrow">Shipped</p>
-      <h2 className="title">Sites running <em>in the wild</em></h2>
+      <h1 className="title">Sites running <em>in the wild</em></h1>
       <p className="sub">Live client work, designed in Figma and built in WordPress, Elementor or React. Still online, still maintained.</p>
     </div>
   </section>
