@@ -1,5 +1,15 @@
 [
   {
+    "title": "Using Fallbacks Like a Designer: How to Build Interfaces That Degrade Gracefully",
+    "url": "https://medium.com/@johnsonzagazor06/using-fallbacks-like-a-designer-how-to-build-interfaces-that-degrade-gracefully-d297f83bc336",
+    "meta": "Design · Fallback Function",
+    "series": false,
+    "date": "2026-12-27",
+    "image": "https://cdn-images-1.medium.com/max/1024/1*jrRpQMeKprY75_5zZqLzWw.png",
+    "excerpt": "I designed over a thousand blocks for SmartbloksAI’s page builder. Every one had to work in production, which meant every one had to survive contact with real browsers, real…",
+    "minutes": 6
+  },
+  {
     "title": "Can AI Generate Good Designs from Raw User Data? A Frontend Developer’s Take",
     "url": "https://medium.com/@johnsonzagazor06/can-ai-generate-good-designs-from-raw-user-data-a-frontend-developers-take-ff480c2a96a5",
     "meta": "Design · Generative AI Tools",
