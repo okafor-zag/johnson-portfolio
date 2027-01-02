@@ -1,5 +1,15 @@
 [
   {
+    "title": "Don’t Let the AI Fill the Field: Recommendation UI That Users Actually Own",
+    "url": "https://medium.com/@johnsonzagazor06/dont-let-the-ai-fill-the-field-recommendation-ui-that-users-actually-own-6e78a721638d",
+    "meta": "Ownership · AI Design",
+    "series": false,
+    "date": "2027-01-01",
+    "image": "https://cdn-images-1.medium.com/max/1024/1*sb4ASOvr-bSXzonmzWtCtA.png",
+    "excerpt": "A form field has a quiet contract. If there is a value in it, the user put it there, or at least they saw it go in.",
+    "minutes": 5
+  },
+  {
     "title": "Using Fallbacks Like a Designer: How to Build Interfaces That Degrade Gracefully",
     "url": "https://medium.com/@johnsonzagazor06/using-fallbacks-like-a-designer-how-to-build-interfaces-that-degrade-gracefully-d297f83bc336",
     "meta": "Design · Fallback Function",
